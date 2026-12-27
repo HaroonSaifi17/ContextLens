@@ -57,10 +57,12 @@ export function pairedNetUplift(runs: PipelineRun[]) {
 		)
 		.filter((item): item is number => item !== null);
 	const sorted = [...deltas].sort((a, b) => a - b);
+	const middle = Math.floor(sorted.length / 2);
+	const median = sorted.length % 2 ? sorted[middle] : average(sorted.slice(middle - 1, middle + 1));
 	return {
 		count: deltas.length,
 		mean: Number(average(deltas).toFixed(2)),
-		median: Number((sorted[Math.floor(Math.max(sorted.length - 1, 0) / 2)] ?? 0).toFixed(2))
+		median: Number(median.toFixed(2))
 	};
 }
 
