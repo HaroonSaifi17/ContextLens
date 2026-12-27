@@ -4,7 +4,7 @@
 	import { Badge } from '$lib/components/ui/badge';
 	import type { PipelineRun } from '$lib/types';
 
-	let { run } = $props<{ run: PipelineRun }>();
+	let { run }: { run: PipelineRun } = $props();
 
 	const pipelineLabel = $derived.by(() => {
 		if (run.pipeline === 'no_context') {

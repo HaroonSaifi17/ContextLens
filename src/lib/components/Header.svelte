@@ -2,7 +2,7 @@
 	import { Cpu } from 'lucide-svelte';
 	import { Button } from '$lib/components/ui/button';
 
-	let { onNewSession } = $props<{ onNewSession?: () => void }>();
+	let { onNewSession }: { onNewSession?: () => void } = $props();
 </script>
 
 <header

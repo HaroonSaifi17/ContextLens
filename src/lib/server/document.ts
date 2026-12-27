@@ -23,7 +23,6 @@ async function extractPdfText(data: Uint8Array) {
 	const pdfjsLib = await pdfjsLibPromise;
 	const loadingTask = pdfjsLib.getDocument({
 		data,
-		isEvalSupported: false,
 		useSystemFonts: false
 	});
 

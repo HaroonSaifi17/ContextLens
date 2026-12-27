@@ -14,10 +14,10 @@
 	import { Button } from '$lib/components/ui/button';
 	import type { PipelineRun } from '$lib/types';
 
-	let { runs = [] as PipelineRun[], allRuns = [] as PipelineRun[] } = $props<{
+	let { runs = [] as PipelineRun[], allRuns = [] as PipelineRun[] }: {
 		runs: PipelineRun[];
 		allRuns: PipelineRun[];
-	}>();
+	} = $props();
 
 	const grouped = $derived.by(() => {
 		const groups = new Map<string, PipelineRun[]>();
