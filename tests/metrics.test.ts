@@ -52,6 +52,8 @@ const runs: PipelineRun[] = [
 	{ ...baseRun, query: 'noise query', pipeline: 'rag', confidence: 82, noiseInjected: true }
 ];
 
+assert.deepEqual(pairedNetUplift([]), { count: 0, mean: 0, median: 0 });
+assert.deepEqual(pairedNetUplift(runs.slice(0, 6)), { count: 2, mean: 6, median: 6 });
 assert.deepEqual(pairedNetUplift(runs), { count: 3, mean: 8, median: 12 });
 assert.deepEqual(middlePositionRecovery(runs), { value: 70, count: 1 });
 assert.equal(noiseSlopeReduction(runs), 120);

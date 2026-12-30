@@ -29,7 +29,7 @@
 		onGenerateQueries,
 		onRunResearchBatch,
 		onRemoveDocument
-	} = $props<{
+	}: {
 		query: string;
 		session: SessionSummary | null;
 		statusText?: string;
@@ -44,7 +44,7 @@
 		onGenerateQueries?: () => void;
 		onRunResearchBatch?: () => void;
 		onRemoveDocument?: () => void;
-	}>();
+	} = $props();
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let loadingSample = $state<string | null>(null);
